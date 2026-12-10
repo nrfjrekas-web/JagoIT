@@ -1,5 +1,8 @@
 PAGES.Beranda=["",async()=>{
 const info=await q(db.from("announcements").select("*").order("created_at",{ascending:false}).limit(10));
-return `<div class="hero"><h2>Halo, ${esc(me.full_name)}!</h2><p>Belajar IT, Berkarya, Jadi Juara!</p></div><div class="tiles">${["Jadwal","Materi","Tugas","Kuis","Absensi"].map(n=>`<button onclick="tab='${n}';show()">${n}</button>`).join("")}</div>`
+const ikon=["M3 4h18v12H3zM8 20h8M12 16v4","M2 6h20v12H2zM6 10h1M11 10h1M16 10h1M7 14h10","M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18","M4 20l4-1L20 7l-3-3L5 16z","M8 7l-5 5 5 5M16 7l5 5-5 5","M3 4h18v16H3zM3 9h18","M12 3l3 6 6 1-4 4 1 7-6-3-6 3 1-7-4-4 6-1z"];
+return `<div class="hero"><h2>Mulai<br>Belajar</h2><svg viewBox="0 0 100 80" aria-hidden="true"><rect x="14" y="62" width="74" height="10" rx="3" fill="#ffc400"/><rect x="22" y="52" width="60" height="10" rx="3" fill="#fff"/><rect x="26" y="14" width="50" height="36" rx="5" fill="#0a1f5c"/><path d="M43 24l-8 8 8 8M59 24l8 8-8 8" stroke="#16c8f5" stroke-width="4" fill="none"/></svg><input placeholder="Mau belajar apa? tekan Enter" aria-label="Cari materi" onkeydown="if(event.key=='Enter')buka('Materi',this.value)"></div>
+<h2>Level belajar</h2><div class="tiles">${["Komputer","Office","Internet","Desain","Coding","Web","Proyek"].map((n,i)=>`<button onclick="buka('Materi','Level ${i+1}:')">${svg(ikon[i])}${n}</button>`).join("")}</div>
+<h2>Kegiatan</h2><div class="tiles">${["Jadwal","Kuis","Absensi"].map(n=>`<button onclick="buka('${n}')">${n}</button>`).join("")}</div>`
 +(staff()?card("Buat pengumuman",inp("t","Isi pengumuman")+btn("Terbitkan","add('announcements',{title:v('t')})")):"")
 +"<h2>Pengumuman</h2>"+(info.map(a=>card(a.title,`<small>${new Date(a.created_at).toLocaleDateString("id-ID",{dateStyle:"long"})}</small>`)).join("")||card("Belum ada pengumuman"))}];

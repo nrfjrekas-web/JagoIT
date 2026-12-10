@@ -32,3 +32,29 @@ main{max-width:920px;margin:auto;padding:22px 18px 60px}
 @keyframes up{from{opacity:0;transform:translateY(26px)}}
 @keyframes float{50%{transform:translateY(-10px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* gaya aplikasi */
+body{background:#eef0f8}
+header{position:static;background:none;color:var(--ink);justify-content:space-between;backdrop-filter:none;max-width:760px;margin:auto}
+.grid{width:44px;height:44px;padding:11px;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#fff;box-shadow:0 6px 16px #2a3a7a1a;border-radius:14px}
+.grid i{border:2px solid var(--ink);border-radius:4px}
+.ava{width:44px;height:44px;margin:0;padding:0;flex:none}
+header b{font-size:1.15rem}header em{font-style:normal;color:var(--blue)}
+main{max-width:760px;padding:6px 18px 120px}
+.hero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:24px}
+.hero input{grid-column:1/-1;border:0;color:var(--ink);margin:6px 0 0}
+.hero svg{width:110px;animation:float 4s ease-in-out infinite}
+main h2{font-size:1.25rem}main h2::after{content:"";display:block;width:46px;height:3px;border-radius:3px;background:var(--blue);margin-top:4px}
+.hero h2{font-size:2rem}.hero h2::after{display:none}
+.tiles{grid-template-columns:repeat(3,1fr)}
+.tiles button{padding:16px 6px;text-align:center;font-size:.85rem;border:0}
+.tiles svg{display:block;width:40px;height:40px;margin:0 auto 8px;fill:none;stroke:var(--blue);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+footer{position:fixed;left:0;right:0;bottom:0;z-index:2;display:flex;max-width:760px;margin:auto;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#fff;border-radius:28px 28px 0 0;box-shadow:0 -8px 30px #2a3a7a1f}
+footer button{margin:0;padding:6px;background:none;box-shadow:none;color:#8a92b0;font-size:.78rem}
+footer button.on{color:var(--blue)}
+footer svg{display:block;margin:auto;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.top{text-align:center;color:#fff;background:linear-gradient(135deg,#0a1f5c,var(--blue));border-radius:30px;padding:26px;margin-bottom:18px}
+.top .ava{width:88px;height:88px;font-size:2rem;background:#fff;color:var(--blue);border-radius:50%;display:grid;place-items:center;margin:0 auto 10px}
+.donut{width:120px;height:120px;border-radius:50%;margin:auto;display:grid;place-items:center;background:conic-gradient(var(--blue) calc(var(--p)*1%),#e3e7f5 0)}
+.donut span{width:86px;height:86px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:900}
+progress{width:100%;height:10px;accent-color:var(--blue)}
