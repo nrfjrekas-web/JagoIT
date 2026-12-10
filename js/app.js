@@ -1,0 +1,2 @@
+async function show(){const names=Object.keys(PAGES).filter(n=>n!="Pengguna"||me.role=="super_admin");app.innerHTML=`<aside><img src="assets/wordmark.webp" alt="JagoIT">${names.map(n=>`<button class="${n==tab?"on":""}" onclick="tab='${n}';show()"><span>${PAGES[n][0]}</span>${n}</button>`).join("")}<button class="out" onclick="keluar()"><span>🚪</span>Keluar</button></aside><main id="m">Memuat…</main>`;const t=tab,h=await PAGES[t][1]();if(t==tab)$("m").innerHTML=h}
+start();

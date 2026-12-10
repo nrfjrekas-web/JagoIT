@@ -1,0 +1,1 @@
+PAGES.Beranda=["🏠",async()=>`<h2>Halo, ${esc(me.full_name)}</h2>`+(staff()?card("Buat pengumuman",inp("t","Isi pengumuman")+btn("Terbitkan","add('announcements',{title:v('t')})")):"")+(await q(db.from("announcements").select("*").order("created_at",{ascending:false}).limit(10))).map(a=>card(a.title)).join("")];

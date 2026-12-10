@@ -1,0 +1,15 @@
+const db=supabase.createClient(JAGOIT.url,JAGOIT.key),app=document.getElementById("app");
+let me,tab="Beranda";
+const $=i=>document.getElementById(i),v=i=>$(i).value.trim();
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const card=(h,b="")=>`<div class="c"><h3>${esc(h)}</h3>${b}</div>`;
+const btn=(t,f)=>`<button onclick="${f}">${t}</button>`;
+const inp=(i,p)=>`<input id="${i}" placeholder="${p}" aria-label="${p}">`;
+const area=(i,p,t="")=>`<textarea id="${i}" rows="3" placeholder="${p}" aria-label="${p}">${esc(t)}</textarea>`;
+const q=async p=>{const{data,error}=await p;if(error){alert(error.message);throw error}return data};
+const all=t=>q(db.from(t).select("*"));
+const run=async p=>{await q(p);alert("Tersimpan");show()};
+const add=(t,o)=>{if(Object.values(o).includes(""))return alert("Lengkapi isian");run(db.from(t).insert(o))};
+const staff=()=>me.role!="student";
+const lv=["Pengenalan Komputer","Mengetik dan Office","Internet dan Keamanan Digital","Desain Grafis","Coding Dasar","Web Development","Proyek Karya Digital"];
+const PAGES={};
