@@ -99,3 +99,4 @@ dialog{width:min(480px,92vw);max-height:88vh;border:0;border-radius:24px;padding
 dialog::backdrop{background:#0a1230a8}
 dialog p{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:0}
 dialog .tutup{background:#eef0f8;color:var(--ink);box-shadow:none}
+video{width:100%;max-width:420px;border-radius:18px;transform:scaleX(-1)}video[hidden]{display:none}
