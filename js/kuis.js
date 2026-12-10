@@ -1,0 +1,9 @@
+PAGES.Kuis=["",async()=>{const z=await q(db.from("quizzes").select("*").order("created_at")),h=await all("quiz_attempts");
+if(!staff())return z.map(k=>{const a=h.find(x=>x.quiz_id==k.id);return card(k.title,a?`<h2>Nilai ${a.score}</h2>`:`<div id="z${k.id}">${btn("Mulai kuis",`mulai('${k.id}')`)}</div>`)}).join("")||card("Belum ada kuis");
+const p=await all("profiles"),opt=z.map(k=>`<option value="${k.id}">${esc(k.title)}</option>`).join("");
+return card("Buat kuis",inp("t","Judul kuis")+btn("Buat","add('quizzes',{title:v('t')})"))
++card("Tambah soal",`<select id="zi">${opt}</select>`+area("s","Pertanyaan")+[0,1,2,3].map(i=>inp("o"+i,"Pilihan "+"ABCD"[i])).join("")+`<select id="j">${[0,1,2,3].map(i=>`<option value="${i}">Jawaban benar: ${"ABCD"[i]}</option>`).join("")}</select>`+btn("Tambah soal","soal()"))
++z.map(k=>card(k.title,btn(k.is_published?"Tutup kuis":"Terbitkan kuis",`run(db.from('quizzes').update({is_published:${!k.is_published}}).eq('id','${k.id}'))`)+h.filter(x=>x.quiz_id==k.id).map(x=>`<div>${esc(p.find(y=>y.id==x.student_id)?.full_name)}: ${x.score}</div>`).join(""))).join("")}];
+function soal(){const o=[0,1,2,3].map(i=>v("o"+i)).filter(Boolean);if(!v("zi")||!v("s")||o.length<2||+v("j")>=o.length)return alert("Isi pertanyaan, minimal 2 pilihan berurutan, dan jawaban benar");run(db.from("questions").insert({quiz_id:v("zi"),question:v("s"),options:o,answer:+v("j")}))}
+async function mulai(i){const s=await q(db.rpc("get_quiz",{p_quiz:i}));$("z"+i).innerHTML=s.map(x=>`<p>${esc(x.question)}</p><select data-q="${x.id}"><option value="">Pilih jawaban</option>${x.options.map((o,n)=>`<option value="${n}">${esc(o)}</option>`).join("")}</select>`).join("")+btn("Kumpulkan",`kumpul('${i}')`)}
+function kumpul(i){const e=[...$("z"+i).querySelectorAll("select")];if(e.some(x=>!x.value))return alert("Jawab semua soal");run(db.rpc("submit_quiz",{p_quiz:i,p_answers:Object.fromEntries(e.map(x=>[x.dataset.q,+x.value]))}))}
